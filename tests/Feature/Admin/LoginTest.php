@@ -27,6 +27,7 @@ class LoginTest extends TestCase
             'messages' => ['get', '/admin/messages'],
             'administrators' => ['get', '/admin/administrateurs'],
             'administrator creation' => ['post', '/admin/administrateurs'],
+            'logo' => ['get', '/admin/logo'],
             'account' => ['get', '/admin/mon-compte'],
             'password change' => ['put', '/admin/mon-compte/mot-de-passe'],
         ];

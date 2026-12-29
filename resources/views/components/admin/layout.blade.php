@@ -8,7 +8,7 @@
 <body>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <x-admin.sidebar :unread-count="$unreadCount" />
+    <x-admin.sidebar :unread-count="$unreadCount" :logo-size="$logoSize" />
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <div class="app-main">

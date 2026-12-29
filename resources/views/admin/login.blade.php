@@ -5,7 +5,7 @@
 </head>
 <body>
     <main class="auth-page">
-        <a class="auth-logo" href="{{ route('home') }}"><img src="{{ asset('images/logo.jpg') }}" width="128" height="128" alt="FIPME, retour au site"></a>
+        <a class="auth-logo" href="{{ route('home') }}" style="--logo-size: {{ $logoSize }}px"><img src="{{ asset('images/logo.jpg') }}" width="{{ $logoSize }}" height="{{ $logoSize }}" alt="FIPME, retour au site"></a>
         <div class="auth-card">
             <div class="auth-head">
                 <h1>Connectez-vous à votre compte</h1>

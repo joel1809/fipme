@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             DocumentSeeder::class,
             EventSeeder::class,
             JobOfferSeeder::class,
+            NewsFlashSeeder::class,
         ]);
     }
 }

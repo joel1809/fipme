@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\LogoPlacement;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\LoginRequest;
+use App\Models\Setting;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,7 +15,7 @@ class SessionController extends Controller
 {
     public function create(): View
     {
-        return view('admin.login');
+        return view('admin.login', ['logoSize' => Setting::logoSize(LogoPlacement::Login)]);
     }
 
     public function store(LoginRequest $request): RedirectResponse

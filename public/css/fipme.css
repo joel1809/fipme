@@ -74,10 +74,11 @@ dl, dt, dd { margin: 0; font-weight: inherit; }
 
 /* Logo ------------------------------------------------------------------ */
 .fipme-logo { display: inline-flex; align-items: center; gap: 12px; }
-.fipme-logo img { width: 56px; height: 56px; object-fit: contain; }
+.fipme-logo img { width: var(--logo-size); height: var(--logo-size); object-fit: contain; }
 .fipme-logo__name { color: var(--color-heading); font: 700 15px/1.25 var(--font-primary); text-align: left; white-space: nowrap; }
 .fipme-logo--light img { box-sizing: border-box; padding: 3px; border-radius: 6px; background: #fff; }
 .fipme-logo--light .fipme-logo__name { color: #fff; }
+.header-main-area .fipme-logo { vertical-align: top; }
 
 /* En-têtes -------------------------------------------------------------- */
 button.search-icon, button.menu-toggle, button.offcanvas-close-btn, button.search-icons, .rts-back-to-top { border: 0; background: none; appearance: none; }
@@ -88,28 +89,53 @@ button.search-icon, button.menu-toggle, button.offcanvas-close-btn, button.searc
 .main-nav-area ul li .submenu li a[aria-current] { color: var(--color-primary); background: var(--fipme-tint); }
 .main-nav-area ul li:focus-within > .submenu { opacity: 1; visibility: visible; transform: scaleY(1); }
 
-.header-one .header-top-wrapper { gap: 30px; }
+.rts-header-area .header-top-area .header-top-wrapper { flex-flow: row nowrap; justify-content: space-between; gap: 30px; }
 .header-one .top-desc { min-width: 0; overflow: hidden; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
-.header-one .top-desc a:hover { text-decoration: underline; }
-.flash-label { display: inline-block; margin-right: 12px; padding: 2px 10px; border-radius: 4px; background: #fff; color: var(--fipme-orange-dark); font-size: 13px; font-weight: 700; }
+
+/* Infos flash : fipme.js ajoute une copie de la liste et déplace la piste de la largeur d'une liste */
+.flash-news { display: flex; flex: 1; align-items: center; gap: 4px; min-width: 0; color: var(--fipme-ink); font-weight: 500; }
+.flash-label { display: inline-flex; flex-shrink: 0; align-items: center; gap: 7px; padding: 2px 10px; border-radius: 4px; background: #fff; color: var(--fipme-orange-dark); font-size: 13px; font-weight: 700; }
+.flash-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.flash-news__window { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px calc(100% - 40px), transparent); }
+.flash-news__track { display: flex; width: max-content; min-width: 200%; }
+.flash-news__track ul { position: relative; display: flex; flex: 1 0 auto; margin: 0; padding: 0; list-style: none; }
+.flash-news__track li { display: flex; align-items: center; margin: 0; padding-left: 14px; white-space: nowrap; }
+.flash-news__track li:not(:only-child)::after { content: ""; width: 6px; height: 6px; margin: 0 14px 0 28px; border-radius: 50%; background: currentColor; }
+.flash-news__track li:only-child { padding-right: 60px; }
+.flash-news__track a { color: inherit; }
+.flash-news__track a:hover { text-decoration: underline; }
+.flash-news__track a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.flash-news__toggle { display: grid; flex-shrink: 0; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 13px; }
+.flash-news__toggle:hover { background: rgba(3, 35, 18, .14); }
+.flash-news__toggle:focus-visible { outline-color: currentColor; outline-offset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .flash-news.is-playing .flash-label::before { animation: flash-pulse 1.6s ease-in-out infinite; }
+}
+@keyframes flash-pulse {
+  50% { opacity: .25; transform: scale(.7); }
+}
+
 .rts-header-area.header-one .header-top-area .header-top-wrapper .top-social { flex-shrink: 0; gap: 20px; }
 .header-one .top-social li a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .rts-header-area .header-middle-area { padding: 18px 0; }
 .rts-header-area .header-middle-area .header-middle-wrapper .info-area .info-wrapper .info-item .icon { background: var(--fipme-soft); }
 /* L'en-tête reprend l'ordre du logo : orange, blanc, vert */
 .rts-header-area .header-top-area { background: var(--fipme-orange); }
-.rts-header-area .header-top-area .header-top-wrapper :is(.top-desc, .top-desc > a, .top-social li a) { color: var(--fipme-ink); }
+.rts-header-area .header-top-area .header-top-wrapper :is(.top-desc, .top-social li a) { color: var(--fipme-ink); }
 .rts-header-area .header-main-area .header-main-wrapper, .rts-sticky-header.sticky .header-main-area { background: var(--color-primary); }
 .rts-sticky-header.sticky .header-main-area { border-bottom-color: var(--fipme-dark); }
 .header-one .main-nav-area > ul > li:hover > a, .header-one .main-nav-area > ul > li > a[aria-current], .header-one .main-nav-area > ul > li > a.is-active { color: #fce1d2; }
 
 @media (max-width: 991px) {
+  /* Le thème masque la barre orange : elle revient pour les infos flash seulement, sans les réseaux sociaux */
+  .header-one .header-top-area--flash { display: block; padding: 8px 0; font-size: 15px; }
+  .rts-header-area.header-one .header-top-area .header-top-wrapper .top-social { display: none; }
   .rts-header-area .header-main-area { position: static; background: var(--color-primary); }
-  .fipme-logo img { width: 50px; height: 50px; }
+  .fipme-logo img { width: min(var(--logo-size) * .9, 64px); height: min(var(--logo-size) * .9, 64px); }
   .fipme-logo__name { font-size: 14px; }
 }
 @media (min-width: 992px) {
-  .rts-header-area .header-top-area .header-top-wrapper { flex-flow: row nowrap; justify-content: space-between; }
+  .header-main-area .fipme-logo img { width: min(var(--logo-size), 60px); height: min(var(--logo-size), 60px); }
 }
 @media (min-width: 992px) and (max-width: 1399px) {
   .main-nav-area > ul > li { margin-right: 18px; }
@@ -467,6 +493,7 @@ button.search-icon, button.menu-toggle, button.offcanvas-close-btn, button.searc
 .download-item .title a:hover { text-decoration: underline; }
 .rts-service-details-area .rts-widget-wrapper .single-widget.contact-widget { padding: 50px 34px; }
 .contact-widget .rts-btn { display: inline-block; }
+.contact-widget .fipme-logo { flex-wrap: wrap; justify-content: center; }
 
 /* Secteurs : accordéon -------------------------------------------------- */
 .rts-faq-area.rts-section-gap { padding-bottom: 180px; }

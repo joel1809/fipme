@@ -4,14 +4,11 @@
 @endphp
 
 <header class="rts-header-area header-one rts-sticky-header">
-    <div class="header-top-area">
+    <div @class(['header-top-area', 'header-top-area--flash' => $newsFlashes->isNotEmpty()])>
         <div class="container">
             <div class="header-top-wrapper">
-                @if ($latestArticle)
-                    <p class="top-desc">
-                        <span class="flash-label">Infos flash</span>
-                        <a href="{{ route('articles.show', $latestArticle) }}">{{ $latestArticle->title }}</a>
-                    </p>
+                @if ($newsFlashes->isNotEmpty())
+                    <x-flash-news :flashes="$newsFlashes" />
                 @else
                     <p class="top-desc">{{ $site['slogan'] }}</p>
                 @endif

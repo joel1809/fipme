@@ -63,6 +63,10 @@ Route::prefix('admin')->group(function (): void {
     Route::middleware(['auth', 'auth.session'])->name('admin.')->group(function (): void {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
         Route::resource('articles', Admin\ArticleController::class)->except('show');
+        Route::resource('flash-infos', Admin\NewsFlashController::class)
+            ->except('show')
+            ->names('news-flashes')
+            ->parameter('flash-infos', 'flash');
         Route::resource('evenements', Admin\EventController::class)
             ->except('show')
             ->names('events')
@@ -77,6 +81,8 @@ Route::prefix('admin')->group(function (): void {
             ->only(['index', 'create', 'store', 'destroy'])
             ->names('users')
             ->parameter('administrateurs', 'user');
+        Route::get('/logo', [Admin\LogoController::class, 'edit'])->name('logo.edit');
+        Route::put('/logo', [Admin\LogoController::class, 'update'])->name('logo.update');
         Route::get('/mon-compte', [Admin\AccountController::class, 'edit'])->name('account.edit');
         Route::put('/mon-compte', [Admin\AccountController::class, 'update'])->name('account.update');
         Route::put('/mon-compte/mot-de-passe', [Admin\PasswordController::class, 'update'])->name('password.update');

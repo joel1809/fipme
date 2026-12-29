@@ -86,6 +86,93 @@
   });
 
   /*
+   * Infos flash : la liste et sa copie défilent l'une derrière l'autre, sans fin. Le mouvement
+   * s'arrête au survol ou sous le doigt, au clavier et avec le bouton. Il ne démarre pas
+   * tout seul quand le visiteur a demandé moins d'animations.
+   */
+  document.querySelectorAll("[data-flash-news]").forEach((banner) => {
+    const FIRST_READING = 2000;
+    const PIXELS_PER_SECOND = 60;
+
+    const viewport = banner.querySelector(".flash-news__window");
+    const track = banner.querySelector(".flash-news__track");
+    const list = track.querySelector("ul");
+    const button = banner.querySelector(".flash-news__toggle");
+    const copy = list.cloneNode(true);
+
+    copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((link) => link.setAttribute("tabindex", "-1"));
+    track.append(copy);
+
+    const animation = track.animate(
+      { transform: ["none", "translateX(-50%)"] },
+      { delay: FIRST_READING, iterations: Infinity }
+    );
+    let isStopped = reducedMotion;
+    let isHovered = false;
+    let isFocused = false;
+
+    const refresh = () => {
+      if (isStopped || isHovered || isFocused) {
+        animation.pause();
+      } else {
+        animation.play();
+      }
+
+      banner.classList.toggle("is-playing", !isStopped);
+      button.setAttribute("aria-label", isStopped ? "Faire défiler les infos flash" : "Arrêter le défilement des infos flash");
+      button.firstElementChild.className = isStopped ? "fa-solid fa-play" : "fa-solid fa-pause";
+    };
+
+    // La vitesse reste la même quelle que soit la longueur des messages, et l'endroit atteint est gardé.
+    new ResizeObserver(() => {
+      const { progress } = animation.effect.getComputedTiming();
+      const duration = (list.offsetWidth / PIXELS_PER_SECOND) * 1000;
+
+      animation.effect.updateTiming({ duration });
+
+      if (progress !== null) {
+        animation.currentTime = FIRST_READING + progress * duration;
+      }
+    }).observe(list);
+
+    viewport.addEventListener("pointerenter", () => {
+      isHovered = true;
+      refresh();
+    });
+    viewport.addEventListener("pointerleave", () => {
+      isHovered = false;
+      refresh();
+    });
+
+    // Au clavier, le message atteint vient se placer au début du bandeau.
+    viewport.addEventListener("focusin", (event) => {
+      isFocused = true;
+      refresh();
+
+      if (event.target.matches(":focus-visible")) {
+        const { duration } = animation.effect.getTiming();
+        animation.currentTime = FIRST_READING + (event.target.closest("li").offsetLeft / list.offsetWidth) * duration;
+      }
+    });
+    viewport.addEventListener("focusout", () => {
+      isFocused = false;
+      refresh();
+    });
+    viewport.addEventListener("scroll", () => {
+      viewport.scrollLeft = 0;
+    });
+
+    button.addEventListener("click", () => {
+      isStopped = !isStopped;
+      refresh();
+    });
+
+    button.hidden = false;
+    refresh();
+  });
+
+  /*
    * Galerie : une photo introuvable est retirée, ainsi que le filtre d'un album
    * devenu vide, puis Isotope recalcule la grille.
    */
