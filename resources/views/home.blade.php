@@ -3,7 +3,6 @@
     $network = config('fipme.network');
     $governance = config('fipme.governance');
     $library = config('fipme.library');
-    $uploads = config('fipme.site.uploads_url');
     $age = now()->year - config('fipme.site.founded_year');
     $film = 'https://www.youtube.com/watch?v=KIlFdERucg4';
     $slides = [
@@ -258,13 +257,15 @@
         </div>
     </section>
 
-    <section class="rts-section-gapTop" aria-label="Magazine JNPPME">
-        <div class="container">
-            <x-cta-strip class="rts-cta-inner" :title="$library['magazine']['title']" icon="fa-book-open" info="Programme, entretiens et dossiers" value="12e édition" :href="$uploads.'/'.$library['magazine']['path']" label="Télécharger le PDF" external />
-        </div>
-    </section>
+    @if ($publication?->file_url)
+        <section class="rts-section-gapTop" aria-label="Dernière publication">
+            <div class="container">
+                <x-cta-strip class="rts-cta-inner" :title="$publication->title" icon="fa-book-open" info="Publication de la FIPME" :value="$publication->year" :href="$publication->file_url" :label="'Télécharger ('.$publication->fileType().')'" external />
+            </div>
+        </section>
+    @endif
 
-    <section class="rts-project-area rts-section-gap fipme-bg fipme-bg--dark fipme-under-cta" style="--bg: url('{{ $images }}project/bg.webp')">
+    <section @class(['rts-project-area rts-section-gap fipme-bg fipme-bg--dark', 'fipme-under-cta' => $publication?->file_url]) style="--bg: url('{{ $images }}project/bg.webp')">
         <div class="container">
             <div class="rts-section-title-area">
                 <x-section-title eyebrow="Web TV" title="La fédération en action" light />

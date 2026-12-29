@@ -41,7 +41,7 @@
                 <section class="card card-pad mb-3">
                     <h2 class="form-section-title mb-3">Image</h2>
                     <div class="image-preview" id="imagePreview" @if (! $article->image_url) hidden @endif><img src="{{ $article->image_url }}" alt="Image de l’article"></div>
-                    <x-admin.field name="image" label="Choisir une image" type="file" accept="image/jpeg,image/png,image/webp" data-preview="imagePreview" hint="JPG, PNG ou WebP, 2 Mo au plus. Sans image, une illustration neutre est affichée." />
+                    <x-admin.field name="image" label="Choisir une image" type="file" accept="image/jpeg,image/png,image/webp" data-preview="imagePreview" data-max-megabytes="2" hint="JPG, PNG ou WebP, 2 Mo au plus. Sans image, une illustration neutre est affichée." />
                     @if ($article->image_url)
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" id="remove_image" name="remove_image" value="1">

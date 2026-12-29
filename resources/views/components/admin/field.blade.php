@@ -3,6 +3,7 @@
 @php
     $current = old($name, $value);
     $isInvalid = $errors->has($name);
+    $choices = collect($options)->mapWithKeys(fn ($option, $key): array => $option instanceof BackedEnum ? [$option->value => $option->label()] : [$key => $option]);
     $control = $attributes->class(['is-invalid' => $isInvalid])->merge([
         'id' => $name,
         'name' => $name,
@@ -20,8 +21,8 @@
             @if ($placeholder)
                 <option value="">{{ $placeholder }}</option>
             @endif
-            @foreach ($options as $option)
-                <option value="{{ $option->value }}" @selected($current === $option->value)>{{ $option->label() }}</option>
+            @foreach ($choices as $choice => $text)
+                <option value="{{ $choice }}" @selected((string) $current === (string) $choice)>{{ $text }}</option>
             @endforeach
         </select>
     @elseif ($type === 'textarea')

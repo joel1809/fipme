@@ -39,7 +39,7 @@
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
                                         <x-admin.article-thumb :article="$article" />
-                                        <div class="article-title">
+                                        <div class="cell-title">
                                             <a class="cell-main" href="{{ route('admin.articles.edit', $article) }}">{{ $article->title }}</a>
                                             @unless ($article->body)
                                                 <div class="cell-sub">Sans texte, résumé seul</div>
@@ -52,11 +52,7 @@
                                 <td>{{ $article->published_date ?? 'Sans date' }}</td>
                                 <td><x-admin.status :status="$article->status()" /></td>
                                 <td>
-                                    <div class="d-flex justify-content-end gap-1">
-                                        <a class="btn btn-outline-secondary btn-sm" href="{{ route('articles.show', $article) }}" target="_blank" rel="noopener" aria-label="Voir « {{ $article->title }} » sur le site" title="Voir sur le site"><i class="bi bi-eye" aria-hidden="true"></i></a>
-                                        <a class="btn btn-outline-primary btn-sm" href="{{ route('admin.articles.edit', $article) }}" aria-label="Modifier « {{ $article->title }} »" title="Modifier"><i class="bi bi-pencil" aria-hidden="true"></i></a>
-                                        <x-admin.delete-button compact :action="route('admin.articles.destroy', $article)" :label="'Supprimer « '.$article->title.' »'" :confirm="'L’article « '.$article->title.' » sera supprimé définitivement.'" />
-                                    </div>
+                                    <x-admin.row-actions :name="$article->title" :view="route('articles.show', $article)" view-label="Voir sur le site" :edit="route('admin.articles.edit', $article)" :destroy="route('admin.articles.destroy', $article)" :confirm="'L’article « '.$article->title.' » sera supprimé définitivement.'" />
                                 </td>
                             </tr>
                         @endforeach

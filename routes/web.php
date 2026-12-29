@@ -3,7 +3,10 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JobOfferController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,12 +26,12 @@ Route::view('/secteurs-dactivites', 'pages.sectors')->name('sectors');
 Route::view('/organisations-membre-fipme', 'pages.members')->name('members');
 
 Route::get('/actualites', [ArticleController::class, 'index'])->name('articles.index');
-Route::view('/nos-evenements', 'pages.events')->name('events');
+Route::get('/nos-evenements', [EventController::class, 'index'])->name('events');
 Route::view('/web-tv', 'pages.videos')->name('videos');
 Route::view('/galerie-photos-et-videos', 'pages.gallery')->name('gallery');
 
-Route::view('/bibliotheque-documentaires', 'pages.library')->name('library');
-Route::view('/offres-demploi', 'pages.jobs')->name('jobs');
+Route::get('/bibliotheque-documentaires', [DocumentController::class, 'index'])->name('library');
+Route::get('/offres-demploi', [JobOfferController::class, 'index'])->name('jobs');
 Route::view('/projet-inser-pharm-2026', 'pages.inser-pharm')->name('projects.inser-pharm');
 
 Route::view('/associations', 'pages.membership', ['type' => 'associations'])->name('membership.associations');
@@ -60,6 +63,15 @@ Route::prefix('admin')->group(function (): void {
     Route::middleware(['auth', 'auth.session'])->name('admin.')->group(function (): void {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
         Route::resource('articles', Admin\ArticleController::class)->except('show');
+        Route::resource('evenements', Admin\EventController::class)
+            ->except('show')
+            ->names('events')
+            ->parameter('evenements', 'event');
+        Route::resource('documents', Admin\DocumentController::class)->except('show');
+        Route::resource('offres-demploi', Admin\JobOfferController::class)
+            ->except('show')
+            ->names('job-offers')
+            ->parameter('offres-demploi', 'offer');
         Route::resource('messages', Admin\ContactMessageController::class)->only(['index', 'show', 'update', 'destroy']);
         Route::resource('administrateurs', Admin\UserController::class)
             ->only(['index', 'create', 'store', 'destroy'])

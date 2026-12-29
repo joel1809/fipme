@@ -1,46 +1,15 @@
 <?php
 
 /*
-| Les chemins « path » sont relatifs à config('fipme.site.uploads_url').
-| Un document sans chemin est affiché comme disponible sur demande.
+| Les chemins sont relatifs à config('fipme.site.uploads_url').
+| Les événements, documents et offres d'emploi se gèrent dans l'administration.
 */
 
 return [
 
-    'magazine' => [
-        'title' => 'Magazine JNPPME 2026',
-        'path' => '2026/12/MAGAZINE-JNPPME-2026-FIPME-00.pdf',
-    ],
-
     'forms' => [
         'associations' => '2023/02/fiches-dadhésion-association-4.docx',
         'companies' => '2022/04/Fiche-Adhésion-des-Entreprise.docx',
-    ],
-
-    'documents' => [
-        ['title' => 'Magazine JNPPME 2026 – 12e édition', 'category' => 'Publications', 'year' => 2026, 'path' => '2026/12/MAGAZINE-JNPPME-2026-FIPME-00.pdf'],
-        ['title' => 'Statuts de la FIPME', 'category' => 'Textes fondateurs', 'year' => 2024, 'path' => null],
-        ['title' => 'Règlement intérieur', 'category' => 'Textes fondateurs', 'year' => 2024, 'path' => null],
-        ['title' => 'Résolutions de l’assemblée générale du 10 juillet 2024', 'category' => 'Assemblées générales', 'year' => 2024, 'path' => null],
-        ['title' => 'PV de constat de l’assemblée générale de juillet 2024', 'category' => 'Assemblées générales', 'year' => 2024, 'path' => null],
-        ['title' => 'Rapport d’audit – exercice 2024', 'category' => 'Rapports d’audit', 'year' => 2024, 'path' => null],
-        ['title' => 'Rapport d’audit – exercice 2023', 'category' => 'Rapports d’audit', 'year' => 2023, 'path' => null],
-        ['title' => 'PV de l’assemblée générale – compulsoire, décembre 2023', 'category' => 'Assemblées générales', 'year' => 2023, 'path' => null],
-        ['title' => 'Annexe fiscale 2023', 'category' => 'Fiscalité', 'year' => 2023, 'path' => '2023/01/ANNEXE-FISCALE-2023-1-2.pdf'],
-        ['title' => 'Résolutions de l’assemblée générale élective du 28 juin 2022', 'category' => 'Assemblées générales', 'year' => 2022, 'path' => null],
-        ['title' => 'PV de constat de l’assemblée générale de juin 2022', 'category' => 'Assemblées générales', 'year' => 2022, 'path' => null],
-    ],
-
-    'jobs' => [
-        ['title' => 'Sélection d’un prestataire de formation aux métiers de la mécanique automobile (50 jeunes, District d’Abidjan)', 'organization' => 'FIPME', 'date' => '2023-02-23', 'path' => '2023/02/Avis-a-manifestation-dinteret-Recrutement-dun-Prestataire-revu-GIZ-2.pdf'],
-        ['title' => 'Directeur financier et comptable – établissement financier international', 'organization' => 'Raynal & Fadika RH', 'date' => '2023-01-19', 'path' => '2023/01/Raynal-Fadika-RH.docx'],
-        ['title' => 'Recrutement pour une société de conseil, construction et ingénierie', 'organization' => 'KPMG Côte d’Ivoire', 'date' => '2023-01-19', 'path' => '2023/01/KPMG-Cote-dIvoire-recrute.docx'],
-        ['title' => 'Directeur des ressources humaines – secteur minier', 'organization' => 'CI-HBS', 'date' => '2023-01-19', 'path' => '2023/01/CI-HBS-recrute.docx'],
-        ['title' => 'Comptable – secteur du BTP', 'organization' => 'CI-HBS', 'date' => '2023-01-19', 'path' => '2023/01/CI-HBS-recrute-pour-une-entreprise.docx'],
-        ['title' => 'Rejoindre l’équipe des MANSA', 'organization' => 'MANSA', 'date' => '2023-01-17', 'path' => '2023/01/Rejoignez-la-grande-equipe-des-MANSA.docx'],
-        ['title' => 'Profils banque d’investissement et marché de capitaux', 'organization' => 'Société de bourse', 'date' => '2023-01-17', 'path' => '2023/01/Profils-en-banque-dinvestissement.docx'],
-        ['title' => 'Comptable fiscaliste (H/F) – Dakar, Sénégal', 'organization' => 'Phoenix Consulting Group SN', 'date' => '2023-01-17', 'path' => '2023/01/PHOENIX-CONSULTING-GROUP-SN.docx'],
-        ['title' => 'Directeur administratif et financier bilingue – projet IPP', 'organization' => 'CAGRH', 'date' => '2023-01-17', 'path' => '2023/01/CAGRH-recherche-pour-un-projet-IPP.docx'],
     ],
 
     'videos' => [
@@ -67,13 +36,6 @@ return [
         ['title' => '62e anniversaire de l’indépendance', 'photos' => ['2023/01/296957846_419180426914199_8308717003990364020_n-1.jpg', '2023/01/297117509_419180770247498_271799648637717469_n.jpg', '2023/01/p44.png', '2023/01/p33.png']],
         ['title' => 'Investiture du Conseil d’administration', 'photos' => ['2023/01/295703115_413897884109120_9115594926822673673_n.jpg', '2023/01/295710092_413898040775771_2847731884556346847_n.jpg', '2023/01/295731366_413897994109109_7491953169387293894_n.jpg', '2023/01/297379372_415077730657802_8318263603600234289_n.jpg']],
         ['title' => 'Séminaire gouvernemental', 'photos' => ['2023/01/314892404_491181309714110_7944720756139278997_n-1.jpg', '2023/01/315581904_491181416380766_2185442078678791493_n-1.jpg', '2023/01/p22.png', '2023/01/p11.png']],
-    ],
-
-    'events' => [
-        ['title' => 'JNPPME 2026 – 12e édition', 'date' => '2026', 'place' => 'Abidjan', 'text' => 'Produire et transformer localement : les filières stratégiques de la souveraineté économique.', 'url' => 'https://jnppme.ci/'],
-        ['title' => 'JNPPME 2025 – 11e édition', 'date' => '28 – 29 juillet 2025', 'place' => 'Sofitel Abidjan Hôtel Ivoire', 'text' => 'Une édition tournée vers l’innovation et l’inclusion au service des PME.', 'url' => null],
-        ['title' => 'JNPPME 2024 – 10e édition', 'date' => '7 – 8 novembre 2024', 'place' => 'Patinoire du Sofitel Abidjan Hôtel Ivoire', 'text' => null, 'url' => null],
-        ['title' => 'JNPPME 2023 – 9e édition', 'date' => '23 – 25 novembre 2023', 'place' => 'Ivoire Golf Club, Abidjan', 'text' => null, 'url' => null],
     ],
 
 ];

@@ -232,7 +232,7 @@ a.kpi-card:hover { border-color: var(--primary-color); color: var(--text-color);
 .recent-row:hover { background: var(--primary-soft); color: var(--text-color); }
 
 /* Listes */
-.article-title { min-width: 260px; max-width: 460px; white-space: normal; }
+.cell-title { min-width: 260px; max-width: 460px; white-space: normal; }
 
 .message-extract { display: block; max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
 

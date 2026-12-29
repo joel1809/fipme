@@ -7,20 +7,14 @@ use App\Enums\ArticleStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ArticleRequest;
 use App\Models\Article;
+use App\Support\Uploads;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 
 class ArticleController extends Controller
 {
-    /**
-     * Images added from the administration live here, apart from the original WordPress files.
-     */
-    private const string IMAGE_FOLDER = 'articles';
-
     public function index(Request $request): View
     {
         $search = $request->string('q')->trim()->limit(100, '')->toString();
@@ -55,7 +49,7 @@ class ArticleController extends Controller
     public function store(ArticleRequest $request): RedirectResponse
     {
         $article = new Article($request->articleAttributes());
-        $article->image = $this->storeImage($request->file('image'));
+        $article->image = Uploads::store($request->file('image'), 'articles');
         $article->save();
 
         return $this->redirectToForm($article, 'L’article a été créé.');
@@ -73,7 +67,7 @@ class ArticleController extends Controller
         $article->fill($request->articleAttributes());
 
         if ($request->hasFile('image')) {
-            $article->image = $this->storeImage($request->file('image'));
+            $article->image = Uploads::store($request->file('image'), 'articles');
         } elseif ($request->boolean('remove_image')) {
             $article->image = null;
         }
@@ -81,7 +75,7 @@ class ArticleController extends Controller
         $article->save();
 
         if ($article->image !== $previousImage) {
-            $this->deleteImage($previousImage);
+            Uploads::delete($previousImage);
         }
 
         return $this->redirectToForm($article, 'L’article a été enregistré.');
@@ -90,7 +84,7 @@ class ArticleController extends Controller
     public function destroy(Article $article): RedirectResponse
     {
         $article->delete();
-        $this->deleteImage($article->image);
+        Uploads::delete($article->image);
 
         return redirect()->route('admin.articles.index')->with('status', 'L’article a été supprimé.');
     }
@@ -99,20 +93,5 @@ class ArticleController extends Controller
     {
         return redirect()->route('admin.articles.edit', $article)
             ->with('status', $message.' État : '.mb_strtolower($article->status()->label()).'.');
-    }
-
-    private function storeImage(?UploadedFile $image): ?string
-    {
-        return $image?->store(self::IMAGE_FOLDER, 'uploads');
-    }
-
-    /**
-     * Original WordPress files are kept: other pages, such as the gallery, may use them.
-     */
-    private function deleteImage(?string $path): void
-    {
-        if ($path !== null && str_starts_with($path, self::IMAGE_FOLDER.'/')) {
-            Storage::disk('uploads')->delete($path);
-        }
     }
 }

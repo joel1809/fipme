@@ -152,6 +152,20 @@
         });
     }
 
+    /* Un fichier trop lourd est signalé tout de suite, sans attendre la fin de l'envoi */
+
+    function setUpFileLimits() {
+        document.querySelectorAll('input[data-max-megabytes]').forEach((input) => {
+            input.addEventListener('change', () => {
+                const limit = Number(input.dataset.maxMegabytes);
+                const isTooHeavy = [...input.files].some((file) => file.size > limit * 1024 * 1024);
+
+                input.setCustomValidity(isTooHeavy ? `Ce fichier dépasse ${limit} Mo. Choisissez-en un plus léger.` : '');
+                input.reportValidity();
+            });
+        });
+    }
+
     /* Un long texte peut prendre des heures : la session reste ouverte tant que la page l'est */
 
     function keepSessionOpen() {
@@ -308,6 +322,7 @@
         setUpPasswords();
         setUpConfirmations();
         setUpImagePreview();
+        setUpFileLimits();
         document.querySelectorAll('textarea[data-editor]').forEach((textarea) => {
             setUpEditor(textarea);
             keepSessionOpen();

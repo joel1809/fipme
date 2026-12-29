@@ -11,6 +11,9 @@
 
         <div class="nav-heading">Contenus</div>
         <x-admin.nav-link route="admin.articles.index" active="admin.articles.*" icon="bi-newspaper" label="Articles" />
+        <x-admin.nav-link route="admin.events.index" active="admin.events.*" icon="bi-calendar-event" label="Événements" />
+        <x-admin.nav-link route="admin.documents.index" active="admin.documents.*" icon="bi-file-earmark-text" label="Documents" />
+        <x-admin.nav-link route="admin.job-offers.index" active="admin.job-offers.*" icon="bi-briefcase" label="Offres d’emploi" />
         <x-admin.nav-link route="admin.messages.index" active="admin.messages.*" icon="bi-envelope" label="Messages reçus" :badge="$unreadCount" badge-label="non lus" />
 
         <div class="nav-heading">Réglages</div>
