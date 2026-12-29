@@ -47,6 +47,18 @@ return [
             'report' => false,
         ],
 
+        /*
+        | Images des articles : le dossier du site WordPress d'origine, servi
+        | directement par le serveur web, sans lien symbolique à créer.
+        */
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path('wp-content/uploads'),
+            'visibility' => 'public',
+            'throw' => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

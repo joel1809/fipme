@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\HomeController;
@@ -46,6 +47,30 @@ Route::permanentRedirect('/web-tv-2', '/web-tv');
 Route::permanentRedirect('/les-6-commissions-techniques', '/nos-commissions');
 Route::permanentRedirect('/les-6-commissions-techniques-2', '/nos-commissions');
 Route::permanentRedirect('/biographie-et-mot-du-president', '/mot-du-president');
+
+/*
+| Administration du site.
+*/
+Route::prefix('admin')->group(function (): void {
+    Route::middleware('guest')->group(function (): void {
+        Route::get('/connexion', [Admin\SessionController::class, 'create'])->name('login');
+        Route::post('/connexion', [Admin\SessionController::class, 'store'])->middleware('throttle:20,1')->name('login.store');
+    });
+
+    Route::middleware(['auth', 'auth.session'])->name('admin.')->group(function (): void {
+        Route::get('/', Admin\DashboardController::class)->name('dashboard');
+        Route::resource('articles', Admin\ArticleController::class)->except('show');
+        Route::resource('messages', Admin\ContactMessageController::class)->only(['index', 'show', 'update', 'destroy']);
+        Route::resource('administrateurs', Admin\UserController::class)
+            ->only(['index', 'create', 'store', 'destroy'])
+            ->names('users')
+            ->parameter('administrateurs', 'user');
+        Route::get('/mon-compte', [Admin\AccountController::class, 'edit'])->name('account.edit');
+        Route::put('/mon-compte', [Admin\AccountController::class, 'update'])->name('account.update');
+        Route::put('/mon-compte/mot-de-passe', [Admin\PasswordController::class, 'update'])->name('password.update');
+        Route::post('/deconnexion', [Admin\SessionController::class, 'destroy'])->name('logout');
+    });
+});
 
 /*
 | Les articles gardent leur adresse d'origine à la racine : cette route reste la dernière.

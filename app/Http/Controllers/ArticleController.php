@@ -30,9 +30,14 @@ class ArticleController extends Controller
         ]);
     }
 
+    /**
+     * A draft or scheduled article is only visible to a signed-in administrator, as a preview.
+     */
     public function show(Article $article): View
     {
-        abort_unless($article->isPublished(), 404);
+        abort_unless($article->isPublished() || auth()->check(), 404);
+
+        $article->published_at ??= now();
 
         return view('articles.show', [
             'article' => $article,

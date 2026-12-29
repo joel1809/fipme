@@ -25,4 +25,14 @@ class ContactMessageFactory extends Factory
             'message' => fake()->paragraph(),
         ];
     }
+
+    public function read(): static
+    {
+        return $this->state(fn (): array => ['read_at' => now()]);
+    }
+
+    public function handled(): static
+    {
+        return $this->state(fn (): array => ['read_at' => now(), 'handled_at' => now()]);
+    }
 }

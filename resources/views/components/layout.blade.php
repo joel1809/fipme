@@ -31,7 +31,7 @@
     @endif
     <meta name="twitter:card" content="{{ $image ? 'summary_large_image' : 'summary' }}">
 
-    <link rel="icon" href="{{ asset('images/logo.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/favicon.png') }}" type="image/png">
 
     @foreach (['plugins/animate.min', 'plugins/fontawesome-6', 'plugins/swiper.min', 'vendor/bootstrap.min', 'vendor/magnific-popup', 'style'] as $stylesheet)
         <link rel="stylesheet" href="{{ asset($theme.'css/'.$stylesheet.'.css') }}">

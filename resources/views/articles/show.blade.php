@@ -19,7 +19,7 @@
                                 <p class="fipme-lead">{{ $article->excerpt }}</p>
                             </div>
                             @if ($article->body)
-                                {{-- Nettoyé à l'import par App\Support\ArticleHtml --}}
+                                {{-- Nettoyé à l'enregistrement par App\Support\ArticleHtml --}}
                                 <div class="fipme-prose">{!! $article->body !!}</div>
                             @else
                                 <a class="rts-btn btn-primary" href="{{ config('fipme.site.legacy_url').'/'.$article->slug.'/' }}" target="_blank" rel="noopener">Lire l’article complet sur fipme.ci <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>

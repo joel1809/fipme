@@ -31,4 +31,9 @@ class ArticleFactory extends Factory
     {
         return $this->state(fn (): array => ['published_at' => now()->addWeek()]);
     }
+
+    public function draft(): static
+    {
+        return $this->state(fn (): array => ['published_at' => null]);
+    }
 }

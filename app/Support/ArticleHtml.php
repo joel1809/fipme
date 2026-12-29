@@ -12,11 +12,19 @@ class ArticleHtml
     private const array REMOVED_TAGS = ['script', 'style', 'iframe', 'object', 'embed', 'form', 'noscript', 'svg', 'template'];
 
     /**
-     * Reduce WordPress markup to a small, safe set of tags.
+     * Reduce WordPress markup, shortcodes included, to a small, safe set of tags.
      */
     public static function clean(string $html): string
     {
-        $html = preg_replace(['/<!--.*?-->/s', '/\[\/?[a-z][a-z0-9_-]*(?:\s[^\]]*)?\]/i'], '', $html);
+        return self::sanitize(preg_replace('/\[\/?[a-z][a-z0-9_-]*(?:\s[^\]]*)?\]/i', '', preg_replace('/<!--.*?-->/s', '', $html)));
+    }
+
+    /**
+     * Reduce any markup to a small, safe set of tags.
+     */
+    public static function sanitize(string $html): string
+    {
+        $html = preg_replace('/<!--.*?-->/s', '', $html);
         $document = HTMLDocument::createFromString('<!DOCTYPE html><meta charset="utf-8"><body>'.self::paragraphs($html), LIBXML_NOERROR);
 
         foreach (iterator_to_array($document->body->querySelectorAll(implode(',', self::REMOVED_TAGS))) as $element) {
