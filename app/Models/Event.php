@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -58,6 +59,19 @@ class Event extends Model
     protected function search(Builder $query, string $term): void
     {
         $query->whereAny(['title', 'place', 'text'], 'like', '%'.$term.'%');
+    }
+
+    /**
+     * The next event is highlighted. Without one, the most recent takes its place.
+     *
+     * @param  Collection<int, self>  $events  Sorted from newest to oldest.
+     */
+    public static function featuredAmong(Collection $events): ?self
+    {
+        return $events
+            ->filter(fn (self $event): bool => $event->isUpcoming())
+            ->sortBy(fn (self $event): int => $event->lastDay()->getTimestamp())
+            ->first() ?? $events->first();
     }
 
     /**

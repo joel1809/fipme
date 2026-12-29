@@ -98,6 +98,47 @@
         </div>
     </section>
 
+    @if ($featuredEvent)
+        <section class="rts-section-gap fipme-bg fipme-bg--tint">
+            <div class="container">
+                <x-section-title eyebrow="Nos événements" :title="$featuredEvent->isUpcoming() ? 'Notre prochain rendez-vous' : 'Notre dernier rendez-vous'" variant="two" center />
+                <article class="fipme-event">
+                    <div class="fipme-event__content">
+                        <p class="fipme-period">{{ $featuredEvent->period }}</p>
+                        <h3 class="title h3">{{ $featuredEvent->title }}</h3>
+                        @if ($featuredEvent->place)
+                            <p class="fipme-event__place"><i class="fa-light fa-location-dot" aria-hidden="true"></i> {{ $featuredEvent->place }}</p>
+                        @endif
+                        @if ($featuredEvent->text)
+                            <p class="desc">{{ $featuredEvent->text }}</p>
+                        @endif
+                        <div class="fipme-actions">
+                            <a href="{{ route('events') }}" class="rts-btn btn-primary">Découvrir l’événement <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                            @if ($featuredEvent->url)
+                                <a href="{{ $featuredEvent->url }}" class="rts-btn btn-primary-2" target="_blank" rel="noopener">Site officiel</a>
+                            @endif
+                        </div>
+                    </div>
+                    <x-event-countdown :event="$featuredEvent" />
+                </article>
+                @if ($otherEvents->isNotEmpty())
+                    <ul class="fipme-event-list">
+                        @foreach ($otherEvents as $event)
+                            <li>
+                                <p class="fipme-period">{{ $event->period }}</p>
+                                <h3 class="title h5">{{ $event->title }}</h3>
+                                @if ($event->place)
+                                    <p class="desc">{{ $event->place }}</p>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                    <p class="text-center mt-5"><a href="{{ route('events') }}" class="rts-btn btn-primary d-inline-block">Tous les événements <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a></p>
+                @endif
+            </div>
+        </section>
+    @endif
+
     <section class="rts-service-area about-bg-one rts-section-gap fipme-bg fipme-bg--dark" style="--bg: url('{{ $images }}services/04.webp')">
         <div class="container">
             <x-section-title eyebrow="Nos missions" title="Cinq missions au service des entreprises" variant="two" center light />

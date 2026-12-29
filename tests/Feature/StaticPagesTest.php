@@ -42,6 +42,24 @@ class StaticPagesTest extends TestCase
         ];
     }
 
+    public function test_inner_pages_keep_the_home_page_header(): void
+    {
+        $article = Article::factory()->create(['published_at' => now()->subDay()]);
+
+        foreach (['/', '/presentation', '/nos-contacts', route('articles.show', $article), '/page/inconnue'] as $address) {
+            $this->get($address)
+                ->assertSee('rts-header-area header-one', false)
+                ->assertSeeInOrder(['Infos flash', $article->title, 'Nous appeler', 'Nous écrire', 'Navigation principale']);
+        }
+    }
+
+    public function test_the_footer_links_to_the_administration_login(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeInOrder(['footer-condition', 'href="'.route('login').'"', 'Administration</a>'], false);
+    }
+
     #[DataProvider('legacyAddresses')]
     public function test_legacy_addresses_redirect_permanently(string $from, string $to): void
     {

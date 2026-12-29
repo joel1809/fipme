@@ -58,6 +58,7 @@
                 <ul class="footer-condition">
                     <li><a href="{{ route('contact.create') }}">Contact</a></li>
                     <li><a href="{{ route('sitemap') }}">Plan du site</a></li>
+                    <li><a href="{{ route('login') }}" rel="nofollow">Administration</a></li>
                 </ul>
             </div>
         </div>

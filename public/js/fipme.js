@@ -51,6 +51,41 @@
   });
 
   /*
+   * Compte à rebours du prochain événement. Une fois l'heure venue, le message
+   * « C'est en ce moment » prend sa place.
+   */
+  document.querySelectorAll("[data-countdown]").forEach((countdown) => {
+    const start = Date.parse(countdown.dataset.countdown);
+    const units = countdown.querySelectorAll("[data-countdown-unit]");
+    let timer;
+
+    const update = () => {
+      const seconds = Math.floor((start - Date.now()) / 1000);
+
+      if (seconds <= 0) {
+        clearInterval(timer);
+        countdown.querySelector("[data-countdown-running]").hidden = true;
+        countdown.querySelector("[data-countdown-message]").hidden = false;
+        return;
+      }
+
+      const values = {
+        days: Math.floor(seconds / 86400),
+        hours: Math.floor(seconds / 3600) % 24,
+        minutes: Math.floor(seconds / 60) % 60,
+        seconds: seconds % 60,
+      };
+
+      units.forEach((unit) => {
+        unit.textContent = String(values[unit.dataset.countdownUnit]).padStart(2, "0");
+      });
+    };
+
+    timer = setInterval(update, 1000);
+    update();
+  });
+
+  /*
    * Galerie : une photo introuvable est retirée, ainsi que le filtre d'un album
    * devenu vide, puis Isotope recalcule la grille.
    */
