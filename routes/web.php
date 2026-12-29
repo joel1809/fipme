@@ -1,7 +1,53 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', HomeController::class)->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+
+Route::view('/presentation', 'pages.about')->name('about');
+Route::view('/mot-du-president', 'pages.president-message')->name('president.message');
+Route::view('/kanigui-m-h-ouattara', 'pages.president-biography')->name('president.biography');
+Route::view('/missions', 'pages.missions')->name('missions');
+Route::view('/organigramme-gouvernance', 'pages.governance')->name('governance');
+Route::view('/historique-des-presidents', 'pages.presidents')->name('presidents');
+
+Route::view('/nos-representations', 'pages.representations')->name('representations');
+Route::view('/nos-commissions', 'pages.commissions')->name('commissions');
+Route::view('/secteurs-dactivites', 'pages.sectors')->name('sectors');
+Route::view('/organisations-membre-fipme', 'pages.members')->name('members');
+
+Route::get('/actualites', [ArticleController::class, 'index'])->name('articles.index');
+Route::view('/nos-evenements', 'pages.events')->name('events');
+Route::view('/web-tv', 'pages.videos')->name('videos');
+Route::view('/galerie-photos-et-videos', 'pages.gallery')->name('gallery');
+
+Route::view('/bibliotheque-documentaires', 'pages.library')->name('library');
+Route::view('/offres-demploi', 'pages.jobs')->name('jobs');
+Route::view('/projet-inser-pharm-2026', 'pages.inser-pharm')->name('projects.inser-pharm');
+
+Route::view('/associations', 'pages.membership', ['type' => 'associations'])->name('membership.associations');
+Route::view('/entreprises', 'pages.membership', ['type' => 'companies'])->name('membership.companies');
+
+Route::get('/nos-contacts', [ContactMessageController::class, 'create'])->name('contact.create');
+Route::post('/nos-contacts', [ContactMessageController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+
+/*
+| Anciennes adresses du site WordPress, conservées pour le référencement.
+*/
+Route::permanentRedirect('/accueil', '/');
+Route::permanentRedirect('/accueil-2', '/');
+Route::permanentRedirect('/articles', '/actualites');
+Route::permanentRedirect('/web-tv-2', '/web-tv');
+Route::permanentRedirect('/les-6-commissions-techniques', '/nos-commissions');
+Route::permanentRedirect('/les-6-commissions-techniques-2', '/nos-commissions');
+Route::permanentRedirect('/biographie-et-mot-du-president', '/mot-du-president');
+
+/*
+| Les articles gardent leur adresse d'origine à la racine : cette route reste la dernière.
+*/
+Route::get('/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
