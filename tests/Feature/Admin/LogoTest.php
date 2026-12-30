@@ -20,7 +20,7 @@ class LogoTest extends TestCase
 
     public function test_every_logo_has_its_usual_size_until_one_is_saved(): void
     {
-        $this->get(route('home'))->assertOk()->assertSee('<html lang="fr" style="--logo-size: 56px">', false);
+        $this->get(route('home'))->assertOk()->assertSee('<html lang="fr" style="--logo-size: 56px;', false);
         $this->get(route('login'))->assertOk()->assertSee('--logo-size: 180px', false);
 
         $this->signIn()->get(route('admin.logo.edit'))
@@ -35,7 +35,7 @@ class LogoTest extends TestCase
             ->assertRedirect(route('admin.logo.edit'));
 
         $this->get(route('admin.dashboard'))->assertOk()->assertSee('--logo-size: 110px', false);
-        $this->get(route('home'))->assertOk()->assertSee('<html lang="fr" style="--logo-size: 90px">', false);
+        $this->get(route('home'))->assertOk()->assertSee('<html lang="fr" style="--logo-size: 90px;', false);
 
         auth()->logout();
         $this->get(route('login'))->assertOk()->assertSee('--logo-size: 240px', false);
@@ -43,12 +43,12 @@ class LogoTest extends TestCase
 
     public function test_a_size_can_be_changed_again(): void
     {
-        Setting::saveLogoSizes(['site' => 90, 'menu' => 110, 'connexion' => 240]);
+        Setting::saveSizes(LogoPlacement::class, ['site' => 90, 'menu' => 110, 'connexion' => 240]);
 
         $this->signIn()->put(route('admin.logo.update'), ['site' => '60', 'menu' => '110', 'connexion' => '240'])
             ->assertSessionHasNoErrors();
 
-        $this->assertSame(60, Setting::logoSize(LogoPlacement::Site));
+        $this->assertSame(60, Setting::size(LogoPlacement::Site));
         $this->assertDatabaseCount('settings', 3);
     }
 

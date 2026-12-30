@@ -63,6 +63,8 @@ Route::prefix('admin')->group(function (): void {
     Route::middleware(['auth', 'auth.session'])->name('admin.')->group(function (): void {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
         Route::resource('articles', Admin\ArticleController::class)->except('show');
+        Route::resource('slides', Admin\SlideController::class)->except('show');
+        Route::put('/slides/{slide}/position', [Admin\SlideController::class, 'move'])->name('slides.move');
         Route::resource('flash-infos', Admin\NewsFlashController::class)
             ->except('show')
             ->names('news-flashes')
@@ -83,6 +85,8 @@ Route::prefix('admin')->group(function (): void {
             ->parameter('administrateurs', 'user');
         Route::get('/logo', [Admin\LogoController::class, 'edit'])->name('logo.edit');
         Route::put('/logo', [Admin\LogoController::class, 'update'])->name('logo.update');
+        Route::get('/reseaux-sociaux', [Admin\SocialIconsController::class, 'edit'])->name('social-icons.edit');
+        Route::put('/reseaux-sociaux', [Admin\SocialIconsController::class, 'update'])->name('social-icons.update');
         Route::get('/mon-compte', [Admin\AccountController::class, 'edit'])->name('account.edit');
         Route::put('/mon-compte', [Admin\AccountController::class, 'update'])->name('account.update');
         Route::put('/mon-compte/mot-de-passe', [Admin\PasswordController::class, 'update'])->name('password.update');

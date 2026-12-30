@@ -17,9 +17,9 @@
     };
 @endphp
 
-<div class="fipme-countdown fipme-photo" style="--bg: url('{{ asset('theme/assets/images/project/6.webp') }}')" @if ($isCountingDown) data-countdown="{{ $event->starts_on->toIso8601String() }}" @endif>
+<div class="fipme-countdown" @if ($isCountingDown) data-countdown="{{ $event->starts_on->toIso8601String() }}" @endif>
     @if ($isCountingDown)
-        <div data-countdown-running>
+        <div class="fipme-countdown__running" data-countdown-running>
             <p class="fipme-countdown__title">L’événement commence dans</p>
             <div class="fipme-countdown__units" role="timer">
                 @foreach ($units as $unit => [$label, $value])

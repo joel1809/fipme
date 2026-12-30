@@ -18,5 +18,4 @@
             </ul>
         </div>
     </div>
-    <button type="button" class="flash-news__toggle" hidden><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
 </section>

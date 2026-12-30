@@ -10,6 +10,7 @@
 
         <div class="nav-heading">Contenus</div>
         <x-admin.nav-link route="admin.articles.index" active="admin.articles.*" icon="bi-newspaper" label="Articles" />
+        <x-admin.nav-link route="admin.slides.index" active="admin.slides.*" icon="bi-images" label="Slides" />
         <x-admin.nav-link route="admin.news-flashes.index" active="admin.news-flashes.*" icon="bi-megaphone" label="Flash infos" />
         <x-admin.nav-link route="admin.events.index" active="admin.events.*" icon="bi-calendar-event" label="Événements" />
         <x-admin.nav-link route="admin.documents.index" active="admin.documents.*" icon="bi-file-earmark-text" label="Documents" />
@@ -19,6 +20,7 @@
         <div class="nav-heading">Réglages</div>
         <x-admin.nav-link route="admin.users.index" active="admin.users.*" icon="bi-people" label="Administrateurs" />
         <x-admin.nav-link route="admin.logo.edit" active="admin.logo.*" icon="bi-image" label="Logo" />
+        <x-admin.nav-link route="admin.social-icons.edit" active="admin.social-icons.*" icon="bi-share" label="Réseaux sociaux" />
         <x-admin.nav-link route="admin.account.edit" active="admin.account.*" icon="bi-person-gear" label="Mon compte" />
 
         <div class="nav-heading">Site public</div>

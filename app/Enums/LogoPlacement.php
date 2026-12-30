@@ -5,7 +5,7 @@ namespace App\Enums;
 /**
  * The places where the logo has its own size. Every size is a width in pixels.
  */
-enum LogoPlacement: string
+enum LogoPlacement: string implements SizePlacement
 {
     case Site = 'site';
     case Sidebar = 'menu';

@@ -15,7 +15,7 @@ class SessionController extends Controller
 {
     public function create(): View
     {
-        return view('admin.login', ['logoSize' => Setting::logoSize(LogoPlacement::Login)]);
+        return view('admin.login', ['logoSize' => Setting::size(LogoPlacement::Login)]);
     }
 
     public function store(LoginRequest $request): RedirectResponse

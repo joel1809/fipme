@@ -1,3 +1,5 @@
+@props(['socialLinks'])
+
 @php($site = config('fipme.site'))
 
 <footer class="rts-footer-area">
@@ -23,7 +25,7 @@
             <div class="footer-widget-content">
                 <x-logo />
                 <p class="desc">{{ $site['slogan'] }}</p>
-                <x-social-links class="social-list" icons-only />
+                <x-social-links class="social-list" :links="$socialLinks" icons-only />
             </div>
             <div class="single-widget">
                 <h3 class="widget-title">La fédération</h3>

@@ -152,15 +152,15 @@
         });
     }
 
-    /* Taille du logo : l'aperçu suit le curseur */
+    /* Taille du logo et des icônes : l'aperçu suit le curseur */
 
-    function setUpLogoSizes() {
-        document.querySelectorAll('input[data-logo-size]').forEach((input) => {
+    function setUpSizes() {
+        document.querySelectorAll('input[data-size]').forEach((input) => {
             const preview = document.getElementById(`${input.id}-preview`);
             const size = document.getElementById(`${input.id}-size`);
 
             const refresh = () => {
-                preview.style.setProperty('--logo-size', `${input.value}px`);
+                preview.style.setProperty('--size', `${input.value}px`);
                 size.textContent = `${input.value} px`;
             };
 
@@ -340,7 +340,7 @@
         setUpConfirmations();
         setUpImagePreview();
         setUpFileLimits();
-        setUpLogoSizes();
+        setUpSizes();
         document.querySelectorAll('textarea[data-editor]').forEach((textarea) => {
             setUpEditor(textarea);
             keepSessionOpen();

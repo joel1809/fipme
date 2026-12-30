@@ -12,7 +12,7 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="fr" style="--logo-size: {{ $logoSize }}px">
+<html lang="fr" style="--logo-size: {{ $logoSize }}px; --social-icon-size: {{ $socialIconSize }}px; --social-button-size: {{ $socialButtonSize }}px">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -43,13 +43,13 @@
 <body class="overflow-x-hidden loaded">
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-    <x-site-header />
+    <x-site-header :social-links="$socialLinks" />
 
     <main id="contenu">
         {{ $slot }}
     </main>
 
-    <x-site-footer />
+    <x-site-footer :social-links="$socialLinks" />
 
     <button type="button" class="rts-back-to-top" aria-label="Revenir en haut de la page">
         <i class="fa-light fa-angles-up" aria-hidden="true"></i>

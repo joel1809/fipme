@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             EventSeeder::class,
             JobOfferSeeder::class,
             NewsFlashSeeder::class,
+            SlideSeeder::class,
         ]);
     }
 }

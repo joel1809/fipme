@@ -14,7 +14,7 @@ class Uploads
     /**
      * The only folders the administration writes to and cleans.
      */
-    private const array MANAGED_FOLDERS = ['articles', 'documents', 'offres'];
+    private const array MANAGED_FOLDERS = ['articles', 'documents', 'offres', 'slides'];
 
     private const int MAX_MEGABYTES = 20;
 

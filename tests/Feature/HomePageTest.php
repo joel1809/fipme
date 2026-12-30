@@ -37,9 +37,23 @@ class HomePageTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSeeInOrder(['Notre prochain rendez-vous', 'Événement à venir', 'Événement passé', 'Nos missions'])
+            ->assertSeeInOrder(['Notre prochain rendez-vous', 'Événement à venir', 'Nos missions'])
             ->assertSee('data-countdown="2027-03-23T00:00:00+00:00"', false)
             ->assertSeeTextInOrder(['L’événement commence dans', '12', 'Jours', '02', 'Heures', '01', 'Minutes', '03', 'Secondes']);
+    }
+
+    public function test_it_shows_only_one_event(): void
+    {
+        $this->travelTo('2027-03-10');
+        Event::factory()->between('2026-12-10')->create(['title' => 'Événement passé']);
+        Event::factory()->between('2027-03-23')->create(['title' => 'Prochain événement']);
+        Event::factory()->between('2027-11-05')->create(['title' => 'Événement lointain']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Prochain événement')
+            ->assertDontSee('Événement passé')
+            ->assertDontSee('Événement lointain');
     }
 
     /**

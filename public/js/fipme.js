@@ -51,6 +51,19 @@
   });
 
   /*
+   * Bannière d'accueil : sa hauteur est fixe, et ne grandit que si le texte d'un slide
+   * a besoin de plus de place.
+   */
+  document.querySelectorAll(".rts-banner-slider-area").forEach((banner) => {
+    const texts = [...banner.querySelectorAll(".rts-banner-content-wrappper")];
+    const observer = new ResizeObserver(() => {
+      banner.style.minHeight = `${Math.max(...texts.map((text) => text.offsetHeight))}px`;
+    });
+
+    texts.forEach((text) => observer.observe(text));
+  });
+
+  /*
    * Compte à rebours du prochain événement. Une fois l'heure venue, le message
    * « C'est en ce moment » prend sa place.
    */
@@ -87,17 +100,20 @@
 
   /*
    * Infos flash : la liste et sa copie défilent l'une derrière l'autre, sans fin. Le mouvement
-   * s'arrête au survol ou sous le doigt, au clavier et avec le bouton. Il ne démarre pas
-   * tout seul quand le visiteur a demandé moins d'animations.
+   * s'arrête au survol ou sous le doigt, et au clavier. Quand le visiteur a demandé moins
+   * d'animations, rien ne bouge : il fait défiler les messages lui-même.
    */
   document.querySelectorAll("[data-flash-news]").forEach((banner) => {
+    if (reducedMotion) {
+      return;
+    }
+
     const FIRST_READING = 2000;
     const PIXELS_PER_SECOND = 60;
 
     const viewport = banner.querySelector(".flash-news__window");
     const track = banner.querySelector(".flash-news__track");
     const list = track.querySelector("ul");
-    const button = banner.querySelector(".flash-news__toggle");
     const copy = list.cloneNode(true);
 
     copy.setAttribute("aria-hidden", "true");
@@ -108,20 +124,15 @@
       { transform: ["none", "translateX(-50%)"] },
       { delay: FIRST_READING, iterations: Infinity }
     );
-    let isStopped = reducedMotion;
     let isHovered = false;
     let isFocused = false;
 
     const refresh = () => {
-      if (isStopped || isHovered || isFocused) {
+      if (isHovered || isFocused) {
         animation.pause();
       } else {
         animation.play();
       }
-
-      banner.classList.toggle("is-playing", !isStopped);
-      button.setAttribute("aria-label", isStopped ? "Faire défiler les infos flash" : "Arrêter le défilement des infos flash");
-      button.firstElementChild.className = isStopped ? "fa-solid fa-play" : "fa-solid fa-pause";
     };
 
     // La vitesse reste la même quelle que soit la longueur des messages, et l'endroit atteint est gardé.
@@ -162,14 +173,6 @@
     viewport.addEventListener("scroll", () => {
       viewport.scrollLeft = 0;
     });
-
-    button.addEventListener("click", () => {
-      isStopped = !isStopped;
-      refresh();
-    });
-
-    button.hidden = false;
-    refresh();
   });
 
   /*

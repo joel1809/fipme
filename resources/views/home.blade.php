@@ -5,11 +5,6 @@
     $library = config('fipme.library');
     $age = now()->year - config('fipme.site.founded_year');
     $film = 'https://www.youtube.com/watch?v=KIlFdERucg4';
-    $slides = [
-        ['image' => 'project/4.webp', 'subtitle' => 'JNPPME 2026', 'title' => 'Produire et transformer', 'highlight' => 'localement', 'text' => 'Les filières stratégiques de la souveraineté économique, au cœur de la 12e édition des journées nationales des PME.', 'label' => 'Découvrir l’événement', 'route' => 'events'],
-        ['image' => 'project/6.webp', 'subtitle' => 'Au rendez-vous des champions', 'title' => 'De la PME au', 'highlight' => 'champion', 'text' => 'Gouvernance, capital humain et posture entrepreneuriale : la FIPME aide les entreprises à changer d’échelle.', 'label' => 'Voir nos missions', 'route' => 'missions'],
-        ['image' => 'blog/20.webp', 'subtitle' => 'Accompagner les PME', 'title' => 'Financer ceux qui', 'highlight' => 'entreprennent', 'text' => 'Nous appuyons les politiques publiques pour faire des PME une vraie force du développement économique.', 'label' => 'Rejoindre la fédération', 'route' => 'membership.companies'],
-    ];
     $aboutItems = [
         ['fa-handshake', 'Un dialogue permanent avec l’État', 'La fédération prend part aux décisions qui concernent les entreprises et suit l’application des réformes.'],
         ['fa-map-location-dot', 'Une présence dans toutes les régions', 'Des représentants relaient l’action de la fédération dans les villes et les régions du pays.'],
@@ -24,35 +19,48 @@
 <x-layout>
     <h1 class="visually-hidden">{{ config('fipme.site.legal_name') }}</h1>
 
-    <section class="rts-banner-slider-area" aria-label="À la une">
-        <div class="swiper-area">
-            <div class="swiper banner-slider-active">
-                <div class="swiper-wrapper">
-                    @foreach ($slides as $slide)
-                        <div class="swiper-slide">
-                            <div class="rts-banner-bg fipme-banner" style="--bg: url('{{ $images.$slide['image'] }}')">
-                                <div class="container">
-                                    <div class="row">
-                                        <div class="col-lg-8">
-                                            <div class="rts-banner-content-wrappper">
-                                                <p class="subtitle">{{ $slide['subtitle'] }}</p>
-                                                <h2 class="title">{{ $slide['title'] }} <br><span class="ext">{{ $slide['highlight'] }}</span></h2>
-                                                <p class="desc">{{ $slide['text'] }}</p>
-                                                <div class="button-wrapper">
-                                                    <a href="{{ route($slide['route']) }}" class="rts-btn btn-primary">{{ $slide['label'] }} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+    @if ($slides->isNotEmpty())
+        {{-- Un slide seul reste fixe : le défilement ne démarre qu'à partir de deux. --}}
+        @php($isAnimated = $slides->count() > 1)
+
+        <section class="rts-banner-slider-area" aria-label="À la une">
+            <div class="swiper-area">
+                <div @class(['swiper', 'banner-slider-active' => $isAnimated])>
+                    <div class="swiper-wrapper">
+                        @foreach ($slides as $slide)
+                            <div @class(['swiper-slide', 'swiper-slide-active' => ! $isAnimated])>
+                                <div class="rts-banner-bg fipme-banner" style="--bg: url('{{ $slide->image_url }}')">
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-lg-8">
+                                                <div class="rts-banner-content-wrappper">
+                                                    @if ($slide->subtitle)
+                                                        <p class="subtitle">{{ $slide->subtitle }}</p>
+                                                    @endif
+                                                    <h2 class="title">{{ $slide->title }} @if ($slide->highlight)<br><span class="ext">{{ $slide->highlight }}</span>@endif</h2>
+                                                    @if ($slide->text)
+                                                        <p class="desc">{{ $slide->text }}</p>
+                                                    @endif
+                                                    @if ($slide->link)
+                                                        <div class="button-wrapper">
+                                                            <a href="{{ $slide->link }}" class="rts-btn btn-primary" @if ($slide->leadsToAnotherSite()) target="_blank" rel="noopener" @endif>{{ $slide->button_label }} <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="rts-banner-pagination"></div>
-    </section>
+            @if ($isAnimated)
+                <div class="rts-banner-pagination"></div>
+            @endif
+        </section>
+    @endif
 
     <section class="rts-about-area rts-section-gap">
         <div class="container">
@@ -119,22 +127,9 @@
                             @endif
                         </div>
                     </div>
+                    <img class="fipme-event__image" src="{{ $images }}project/6.webp" width="1746" height="1022" alt="" loading="lazy">
                     <x-event-countdown :event="$featuredEvent" />
                 </article>
-                @if ($otherEvents->isNotEmpty())
-                    <ul class="fipme-event-list">
-                        @foreach ($otherEvents as $event)
-                            <li>
-                                <p class="fipme-period">{{ $event->period }}</p>
-                                <h3 class="title h5">{{ $event->title }}</h3>
-                                @if ($event->place)
-                                    <p class="desc">{{ $event->place }}</p>
-                                @endif
-                            </li>
-                        @endforeach
-                    </ul>
-                    <p class="text-center mt-5"><a href="{{ route('events') }}" class="rts-btn btn-primary d-inline-block">Tous les événements <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a></p>
-                @endif
             </div>
         </section>
     @endif

@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Enums\ContactMessageStatus;
 use App\Enums\LogoPlacement;
+use App\Enums\SizePlacement;
+use App\Enums\SocialIconPlacement;
 use App\Models\ContactMessage;
 use App\Models\NewsFlash;
 use App\Models\Setting;
@@ -34,7 +36,12 @@ class AppServiceProvider extends ServiceProvider
         Route::resourceVerbs(['create' => 'nouveau', 'edit' => 'modifier']);
 
         View::composer('components.layout', function (ViewContract $view): void {
-            $view->with('logoSize', rescue(fn (): int => Setting::logoSize(LogoPlacement::Site), LogoPlacement::Site->defaultSize(), report: false));
+            $view->with([
+                'logoSize' => $this->siteSize(LogoPlacement::Site),
+                'socialIconSize' => $this->siteSize(SocialIconPlacement::TopBar),
+                'socialButtonSize' => $this->siteSize(SocialIconPlacement::Buttons),
+                'socialLinks' => $this->siteSocialLinks(),
+            ]);
         });
 
         View::composer('components.site-header', function (ViewContract $view): void {
@@ -43,10 +50,28 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('components.admin.layout', function (ViewContract $view): void {
             $view->with([
-                'logoSize' => Setting::logoSize(LogoPlacement::Sidebar),
+                'logoSize' => Setting::size(LogoPlacement::Sidebar),
                 'unreadCount' => ContactMessage::query()->withStatus(ContactMessageStatus::Unread)->count(),
                 'unreadMessages' => ContactMessage::query()->withStatus(ContactMessageStatus::Unread)->latest()->limit(4)->get(),
             ]);
         });
+    }
+
+    /**
+     * The public pages keep their usual sizes when the database cannot be read.
+     */
+    private function siteSize(SizePlacement $placement): int
+    {
+        return rescue(fn (): int => Setting::size($placement), $placement->defaultSize(), report: false);
+    }
+
+    /**
+     * The public pages keep their usual links when the database cannot be read.
+     *
+     * @return array<string, string> The address for each social network that the site shows.
+     */
+    private function siteSocialLinks(): array
+    {
+        return array_filter(rescue(fn (): array => Setting::socialLinks(), fn (): array => config('fipme.site.social'), report: false));
     }
 }

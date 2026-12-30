@@ -86,6 +86,8 @@
     --bs-btn-active-bg: var(--primary-soft);
     --bs-btn-active-color: var(--primary-color);
     --bs-btn-active-border-color: var(--primary-color);
+    --bs-btn-disabled-color: var(--muted-text);
+    --bs-btn-disabled-border-color: var(--border-color);
 }
 
 .btn-outline-danger {
@@ -236,6 +238,9 @@ a.kpi-card:hover { border-color: var(--primary-color); color: var(--text-color);
 /* Listes */
 .cell-title { min-width: 260px; max-width: 460px; white-space: normal; }
 
+.thumb--wide { width: 78px; }
+.order-number { min-width: 1.4rem; font-variant-numeric: tabular-nums; }
+
 .message-extract { display: block; max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
 
 .is-unread td:first-child { box-shadow: inset 3px 0 0 var(--accent-color); }
@@ -257,10 +262,16 @@ a.kpi-card:hover { border-color: var(--primary-color); color: var(--text-color);
 .form-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px var(--card-bg), 0 0 0 .25rem rgba(var(--primary-rgb), .35); }
 .form-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 1px var(--card-bg), 0 0 0 .25rem rgba(var(--primary-rgb), .35); }
 
-.logo-preview { display: grid; place-items: center; padding: 1.25rem; border-radius: 10px; background: var(--body-bg); }
-.logo-preview--site { background: #fff; }
-.logo-preview--menu { background: var(--sidebar-bg); }
-.logo-preview img { width: var(--logo-size); max-width: 100%; height: auto; }
+.size-preview { display: grid; place-items: center; padding: 1.25rem; border-radius: 10px; background: var(--body-bg); }
+.size-preview:is(.size-preview--site, .size-preview--boutons) { background: #fff; }
+.size-preview--menu { background: var(--sidebar-bg); }
+.size-preview--barre { background: var(--accent-color); }
+.size-preview img { width: var(--size); max-width: 100%; height: auto; }
+
+/* Mêmes couleurs et mêmes proportions que sur le site, en mode clair comme en mode sombre */
+.social-preview { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.size-preview--barre .social-preview { gap: 20px; color: #fff; font-size: var(--size); line-height: 1; }
+.size-preview--boutons .social-preview span { display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 50%; background: #e6f1eb; color: #0a7139; font-size: calc(var(--size) * 4 / 11); }
 
 .editor { border: 1px solid var(--bs-border-color); border-radius: 8px; background: var(--card-bg); }
 .editor:focus-within { border-color: var(--primary-color); box-shadow: 0 0 0 .2rem rgba(var(--primary-rgb), .2); }

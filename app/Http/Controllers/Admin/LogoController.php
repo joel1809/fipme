@@ -13,12 +13,12 @@ class LogoController extends Controller
 {
     public function edit(): View
     {
-        return view('admin.logo', ['placements' => LogoPlacement::cases(), 'sizes' => Setting::logoSizes()]);
+        return view('admin.logo', ['placements' => LogoPlacement::cases(), 'sizes' => Setting::sizes(LogoPlacement::class)]);
     }
 
     public function update(UpdateLogoRequest $request): RedirectResponse
     {
-        Setting::saveLogoSizes($request->validated());
+        Setting::saveSizes(LogoPlacement::class, $request->validated());
 
         return redirect()->route('admin.logo.edit')->with('status', 'La taille du logo a été enregistrée.');
     }

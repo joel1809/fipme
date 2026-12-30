@@ -1,3 +1,5 @@
+@props(['socialLinks'])
+
 @php
     $site = config('fipme.site');
     $phoneLink = 'tel:'.str_replace(' ', '', $site['contact']['phone']);
@@ -12,7 +14,7 @@
                 @else
                     <p class="top-desc">{{ $site['slogan'] }}</p>
                 @endif
-                <x-social-links class="top-social" icons-only />
+                <x-social-links class="top-social" :links="$socialLinks" icons-only />
             </div>
         </div>
     </div>
@@ -75,10 +77,12 @@
             <li><i class="fa-light fa-location-dot" aria-hidden="true"></i><a href="{{ route('contact.create') }}">{{ $site['contact']['address'] }}</a></li>
         </ul>
     </div>
-    <div class="single">
-        <h2 class="title h4">Nous suivre</h2>
-        <x-social-links class="fipme-social" icons-only />
-    </div>
+    @if ($socialLinks)
+        <div class="single">
+            <h2 class="title h4">Nous suivre</h2>
+            <x-social-links class="fipme-social" :links="$socialLinks" icons-only />
+        </div>
+    @endif
 </div>
 <div class="rts-offcanvas-overlay"></div>
 

@@ -33,12 +33,22 @@ return [
         'map_query' => 'Cocody 2 Plateaux Vallons, Abidjan',
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Réseaux sociaux
+    |--------------------------------------------------------------------------
+    |
+    | Adresses de départ : celles enregistrées dans l'administration les
+    | remplacent.
+    |
+    */
+
     'social' => [
-        ['label' => 'Facebook', 'icon' => 'fa-facebook-f', 'url' => 'https://www.facebook.com/FipmeDigital'],
-        ['label' => 'Twitter / X', 'icon' => 'fa-twitter', 'url' => 'https://twitter.com/FFipme'],
-        ['label' => 'LinkedIn', 'icon' => 'fa-linkedin-in', 'url' => 'https://www.linkedin.com/in/f%C3%A9d%C3%A9ration-ivoirienne-des-pme-fipme-0b40b3209/'],
-        ['label' => 'YouTube', 'icon' => 'fa-youtube', 'url' => 'https://www.youtube.com/channel/UCfS3cGc7txwiIiuXEQhV-Lw'],
-        ['label' => 'Instagram', 'icon' => 'fa-instagram', 'url' => 'https://www.instagram.com/f.i.p.m.e/'],
+        'facebook' => 'https://www.facebook.com/FipmeDigital',
+        'x' => 'https://twitter.com/FFipme',
+        'linkedin' => 'https://www.linkedin.com/in/f%C3%A9d%C3%A9ration-ivoirienne-des-pme-fipme-0b40b3209/',
+        'youtube' => 'https://www.youtube.com/channel/UCfS3cGc7txwiIiuXEQhV-Lw',
+        'instagram' => 'https://www.instagram.com/f.i.p.m.e/',
     ],
 
     'stats' => [
