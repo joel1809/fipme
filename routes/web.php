@@ -65,6 +65,11 @@ Route::prefix('admin')->group(function (): void {
         Route::resource('articles', Admin\ArticleController::class)->except('show');
         Route::resource('slides', Admin\SlideController::class)->except('show');
         Route::put('/slides/{slide}/position', [Admin\SlideController::class, 'move'])->name('slides.move');
+        Route::resource('activites', Admin\ActivityController::class)
+            ->except('show')
+            ->names('activities')
+            ->parameter('activites', 'activity');
+        Route::put('/activites/{activity}/position', [Admin\ActivityController::class, 'move'])->name('activities.move');
         Route::resource('flash-infos', Admin\NewsFlashController::class)
             ->except('show')
             ->names('news-flashes')

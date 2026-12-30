@@ -59,7 +59,7 @@
                                             <div class="icon"><i class="fa-light fa-calendar-star" aria-hidden="true"></i></div>
                                             <div class="content">
                                                 <h3 class="title">Les JNPPME</h3>
-                                                <p>{{ config('fipme.network.activities.0.text') }}</p>
+                                                <p>Les Journées Nationales Promotionnelles des PME, grand rendez-vous annuel de la fédération.</p>
                                             </div>
                                         </div>
                                         @if ($document?->file_url)
@@ -130,18 +130,5 @@
         </section>
     @endif
 
-    <section class="rts-service-area rts-section-gap">
-        <div class="container">
-            <x-section-title eyebrow="Toute l’année" title="Nos autres activités" variant="three" center />
-            <div class="rts-service-wrapper-three">
-                <div class="row g-4">
-                    @foreach (array_slice(config('fipme.network.activities'), 1) as $activity)
-                        <div class="col-xl-3 col-md-6">
-                            <x-round-card :icon="$activity['icon']" :title="$activity['title']" :text="$activity['text']" />
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    </section>
+    <x-activities-section eyebrow="Toute l’année" title="Nos activités" />
 </x-layout>

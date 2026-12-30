@@ -21,15 +21,7 @@
                     <tbody>
                         @foreach ($slides as $slide)
                             <tr>
-                                <td>
-                                    <form class="d-flex align-items-center gap-1" action="{{ route('admin.slides.move', $slide) }}" method="POST">
-                                        @csrf
-                                        @method('PUT')
-                                        <span class="order-number">{{ $loop->iteration }}</span>
-                                        <button type="submit" class="btn btn-outline-secondary btn-sm" name="position" value="{{ $loop->iteration - 1 }}" aria-label="Monter « {{ $slide->title }} »" title="Monter" @disabled($loop->first)><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
-                                        <button type="submit" class="btn btn-outline-secondary btn-sm" name="position" value="{{ $loop->iteration + 1 }}" aria-label="Descendre « {{ $slide->title }} »" title="Descendre" @disabled($loop->last)><i class="bi bi-arrow-down" aria-hidden="true"></i></button>
-                                    </form>
-                                </td>
+                                <td><x-admin.move-buttons :name="$slide->title" :action="route('admin.slides.move', $slide)" :position="$loop->iteration" :is-last="$loop->last" /></td>
                                 <td>
                                     <div class="d-flex align-items-center gap-3">
                                         <img class="thumb thumb--wide" src="{{ $slide->image_url }}" width="78" height="44" alt="" loading="lazy">

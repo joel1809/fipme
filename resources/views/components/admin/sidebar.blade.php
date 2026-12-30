@@ -12,6 +12,7 @@
         <x-admin.nav-link route="admin.articles.index" active="admin.articles.*" icon="bi-newspaper" label="Articles" />
         <x-admin.nav-link route="admin.slides.index" active="admin.slides.*" icon="bi-images" label="Slides" />
         <x-admin.nav-link route="admin.news-flashes.index" active="admin.news-flashes.*" icon="bi-megaphone" label="Flash infos" />
+        <x-admin.nav-link route="admin.activities.index" active="admin.activities.*" icon="bi-grid" label="Activités" />
         <x-admin.nav-link route="admin.events.index" active="admin.events.*" icon="bi-calendar-event" label="Événements" />
         <x-admin.nav-link route="admin.documents.index" active="admin.documents.*" icon="bi-file-earmark-text" label="Documents" />
         <x-admin.nav-link route="admin.job-offers.index" active="admin.job-offers.*" icon="bi-briefcase" label="Offres d’emploi" />

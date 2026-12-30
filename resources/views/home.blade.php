@@ -151,30 +151,32 @@
 
     <x-stats />
 
-    <section class="rts-service-area rts-section-gap fipme-bg fipme-bg--light" style="--bg: url('{{ $images }}services/07.webp')">
-        <div class="container">
-            <x-section-title eyebrow="Nos activités" title="Des rendez-vous toute l’année" variant="three" center />
-            <div class="rts-service-wrapper-four">
-                <div class="swiper rts-service-active" dir="ltr">
-                    <div class="swiper-wrapper">
-                        @foreach ($network['activities'] as $activity)
-                            <div class="swiper-slide">
-                                <div class="single-item">
-                                    <div class="icon"><i class="fa-light {{ $activity['icon'] }}" aria-hidden="true"></i></div>
-                                    <div class="content">
-                                        <h3 class="title">{{ $activity['title'] }}</h3>
-                                        <p class="desc">{{ $activity['text'] }}</p>
-                                        <a href="{{ route('events') }}" class="rts-btn text-btn">Voir l’agenda<span class="visually-hidden"> : {{ $activity['title'] }}</span> <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+    @if ($activities->isNotEmpty())
+        <section class="rts-service-area rts-section-gap fipme-bg fipme-bg--light" style="--bg: url('{{ $images }}services/07.webp')">
+            <div class="container">
+                <x-section-title eyebrow="Nos activités" title="Des rendez-vous toute l’année" variant="two" center />
+                <div class="rts-service-wrapper-four">
+                    <div class="swiper" dir="ltr" data-activities>
+                        <div class="swiper-wrapper">
+                            @foreach ($activities as $activity)
+                                <div class="swiper-slide">
+                                    <div class="single-item">
+                                        <div class="icon"><i class="fa-light {{ $activity->icon->value }}" aria-hidden="true"></i></div>
+                                        <div class="content">
+                                            <h3 class="title">{{ $activity->title }}</h3>
+                                            <p class="desc">{{ $activity->text }}</p>
+                                            <a href="{{ route('events') }}" class="rts-btn text-btn">Voir l’agenda<span class="visually-hidden"> : {{ $activity->title }}</span> <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        @endforeach
+                            @endforeach
+                        </div>
+                        <div class="rts-service-pagination"></div>
                     </div>
-                    <div class="rts-service-pagination"></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    @endif
 
     <section class="rts-team-area team-bg rts-section-gapTop">
         <div class="container">

@@ -176,6 +176,51 @@
   });
 
   /*
+   * Nos activités : quatre cartes de front sur grand écran, qui avancent d'une carte à la fois, sans fin.
+   * Le mouvement s'arrête au survol et au clavier. Il ne démarre pas quand le visiteur a demandé moins
+   * d'animations. Swiper est chargé après ce fichier : le carrousel attend que la page soit prête.
+   */
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-activities]").forEach((carousel) => {
+      const count = carousel.querySelectorAll(".swiper-slide").length;
+      const canMove = count > 1;
+      const cards = (wanted) => ({ slidesPerView: Math.min(wanted, count) });
+
+      // Les copies qui permettent la boucle ne sont ni lues, ni atteintes au clavier.
+      const hideCopies = () => {
+        carousel.querySelectorAll(".swiper-slide-duplicate").forEach((copy) => {
+          copy.setAttribute("aria-hidden", "true");
+          copy.querySelectorAll("a").forEach((link) => link.setAttribute("tabindex", "-1"));
+        });
+      };
+
+      const swiper = new Swiper(carousel, {
+        ...cards(1),
+        breakpoints: { 576: cards(2), 992: cards(3), 1200: cards(4) },
+        spaceBetween: 24,
+        speed: reducedMotion ? 0 : 800,
+        loop: canMove,
+        allowTouchMove: canMove,
+        autoplay: canMove && !reducedMotion && { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true },
+        pagination: canMove && { el: ".rts-service-pagination", clickable: true },
+        a11y: { paginationBulletMessage: "Afficher l’activité {{index}}", slideLabelMessage: "{{index}} sur {{slidesLength}}" },
+        on: { init: hideCopies, breakpoint: hideCopies },
+      });
+
+      if (!swiper.params.autoplay.enabled) {
+        return;
+      }
+
+      carousel.addEventListener("focusin", (event) => {
+        if (event.target.matches(":focus-visible")) {
+          swiper.autoplay.stop();
+        }
+      });
+      carousel.addEventListener("focusout", () => swiper.autoplay.start());
+    });
+  });
+
+  /*
    * Galerie : une photo introuvable est retirée, ainsi que le filtre d'un album
    * devenu vide, puis Isotope recalcule la grille.
    */

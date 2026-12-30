@@ -6,6 +6,7 @@ use App\Enums\ContactMessageStatus;
 use App\Enums\LogoPlacement;
 use App\Enums\SizePlacement;
 use App\Enums\SocialIconPlacement;
+use App\Models\Activity;
 use App\Models\ContactMessage;
 use App\Models\NewsFlash;
 use App\Models\Setting;
@@ -46,6 +47,10 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('components.site-header', function (ViewContract $view): void {
             $view->with('newsFlashes', rescue(fn (): Collection => NewsFlash::forBanner(), new Collection, report: false));
+        });
+
+        View::composer('components.activities-section', function (ViewContract $view): void {
+            $view->with('activities', rescue(fn (): Collection => Activity::query()->visible()->ordered()->get(), new Collection, report: false));
         });
 
         View::composer('components.admin.layout', function (ViewContract $view): void {
