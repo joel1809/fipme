@@ -1,4 +1,4 @@
-{{-- variant : counter (chiffres nus, accueil 2), cards (vignettes sur bandeau sombre, accueil 3) --}}
+{{-- variant : counter (chiffres nus, sous les slides de l'accueil), cards (vignettes sur bandeau sombre, accueil 3) --}}
 @props(['variant' => 'counter'])
 
 @php

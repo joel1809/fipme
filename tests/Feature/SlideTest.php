@@ -33,6 +33,16 @@ class SlideTest extends TestCase
             ->assertDontSee('Slide masqué');
     }
 
+    public function test_the_key_figures_come_right_after_the_slides(): void
+    {
+        Slide::factory()->create(['title' => 'Slide seul']);
+
+        $page = $this->get(route('home'))->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('#Slide seul(?:(?!<section).)*</section>\s*<section[^>]*aria-label="La FIPME en chiffres"#s', $page);
+        $this->assertSame(1, substr_count($page, 'aria-label="La FIPME en chiffres"'));
+    }
+
     public function test_a_single_slide_does_not_move(): void
     {
         Slide::factory()->create(['title' => 'Slide seul']);
@@ -52,7 +62,7 @@ class SlideTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertDontSee('À la une')
-            ->assertSee('Découvrir la FIPME');
+            ->assertSeeInOrder(['La FIPME en chiffres', 'Découvrir la FIPME']);
     }
 
     public function test_a_slide_can_show_its_title_only(): void

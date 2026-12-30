@@ -62,6 +62,8 @@
         </section>
     @endif
 
+    <x-stats />
+
     <section class="rts-about-area rts-section-gap">
         <div class="container">
             <div class="rts-about-wrapper">
@@ -148,8 +150,6 @@
             </div>
         </div>
     </section>
-
-    <x-stats />
 
     @if ($activities->isNotEmpty())
         <section class="rts-service-area rts-section-gap fipme-bg fipme-bg--light" style="--bg: url('{{ $images }}services/07.webp')">
