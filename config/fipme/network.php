@@ -10,14 +10,6 @@ return [
         ['title' => 'Représenter', 'icon' => 'fa-landmark', 'text' => 'Porter la voix des PME auprès de l’État, des syndicats, des organismes socio-économiques et des institutions internationales.'],
     ],
 
-    'activities' => [
-        ['title' => 'JNPPME', 'icon' => 'fa-calendar-star', 'text' => 'Les Journées Nationales Promotionnelles des PME, grand rendez-vous annuel de la fédération.'],
-        ['title' => 'JERPME', 'icon' => 'fa-map-location-dot', 'text' => 'Les Journées Économiques Régionales, au plus près des entreprises de l’intérieur du pays.'],
-        ['title' => 'Ateliers', 'icon' => 'fa-chalkboard-user', 'text' => 'Des ateliers de renforcement des capacités pour les dirigeants et leurs équipes.'],
-        ['title' => 'Caravane', 'icon' => 'fa-van-shuttle', 'text' => 'Une caravane de formation itinérante à la rencontre des entrepreneurs.'],
-        ['title' => 'Financement', 'icon' => 'fa-coins', 'text' => 'Une journée dédiée au financement, portée par la commission Genre et Femme.'],
-    ],
-
     'sectors' => [
         ['title' => 'Secteur primaire', 'icon' => 'fa-seedling', 'items' => ['Coopératives de planteurs', 'Agriculteurs']],
         ['title' => 'Secteur secondaire', 'icon' => 'fa-industry', 'items' => ['Transformation de produits agricoles', 'Électricité']],

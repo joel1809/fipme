@@ -152,6 +152,23 @@
         });
     }
 
+    /* Taille du logo et des icônes : l'aperçu suit le curseur */
+
+    function setUpSizes() {
+        document.querySelectorAll('input[data-size]').forEach((input) => {
+            const preview = document.getElementById(`${input.id}-preview`);
+            const size = document.getElementById(`${input.id}-size`);
+
+            const refresh = () => {
+                preview.style.setProperty('--size', `${input.value}px`);
+                size.textContent = `${input.value} px`;
+            };
+
+            input.addEventListener('input', refresh);
+            refresh();
+        });
+    }
+
     /* Un fichier trop lourd est signalé tout de suite, sans attendre la fin de l'envoi */
 
     function setUpFileLimits() {
@@ -323,6 +340,7 @@
         setUpConfirmations();
         setUpImagePreview();
         setUpFileLimits();
+        setUpSizes();
         document.querySelectorAll('textarea[data-editor]').forEach((textarea) => {
             setUpEditor(textarea);
             keepSessionOpen();

@@ -16,20 +16,7 @@
         </div>
     </section>
 
-    <section class="rts-service-area rts-section-gap fipme-bg fipme-bg--tint">
-        <div class="container">
-            <x-section-title eyebrow="Sur le terrain" title="Comment nous agissons" variant="three" center />
-            <div class="rts-service-wrapper-three">
-                <div class="row g-4 justify-content-center">
-                    @foreach (config('fipme.network.activities') as $activity)
-                        <div class="col-xl-4 col-md-6">
-                            <x-round-card :icon="$activity['icon']" :title="$activity['title']" :text="$activity['text']" />
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    </section>
+    <x-activities-section class="fipme-bg fipme-bg--tint" eyebrow="Sur le terrain" title="Comment nous agissons" />
 
     <x-cta-banner eyebrow="Agir ensemble" title="Portez ces missions avec nous" :href="route('membership.companies')" label="Adhérer à la FIPME" />
 </x-layout>
